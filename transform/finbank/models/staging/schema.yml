@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_clientes
+    description: "Clientes padronizados e limpos da camada raw."
+    columns:
+      - name: id_cliente
+        description: "Identificador único do cliente."
+        tests:
+          - not_null
+          - unique
+      - name: segmento
+        description: "Segmento do cliente padronizado em minúsculas."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['pj', 'varejo', 'alta_renda']
+      - name: score_credito
+        description: "Score de crédito do cliente entre 300 e 900."
+        tests:
+          - not_null
+
+  - name: stg_transacoes
+    description: "Transações limpas — sem nulos, sem duplicatas, com flag de outlier."
+    columns:
+      - name: id_transacao
+        description: "Identificador único da transação."
+        tests:
+          - not_null
+          - unique
+      - name: id_cliente
+        description: "FK para stg_clientes."
+        tests:
+          - not_null
+      - name: valor
+        description: "Valor da transação em reais."
+        tests:
+          - not_null
+      - name: tipo
+        description: "Tipo da transação: credito ou debito."
+        tests:
+          - accepted_values:
+              values: ['credito', 'debito']
+      - name: flag_outlier
+        description: "True quando valor > 100.000."
+
+  - name: stg_cartao
+    description: "Dados de cartão com categoria de atraso e flag de inadimplência."
+    columns:
+      - name: id_cliente
+        description: "FK para stg_clientes."
+        tests:
+          - not_null
+          - unique
+      - name: valor_fatura
+        description: "Valor da fatura do cartão."
+        tests:
+          - not_null
+      - name: dias_atraso
+        description: "Bucket de atraso: 0, 5, 10, 30 ou 60 dias."
+        tests:
+          - accepted_values:
+              values: [0, 5, 10, 30, 60]
+      - name: categoria_atraso
+        description: "Categoria textual do atraso."
+      - name: flag_inadimplente
+        description: "True quando dias_atraso > 0."

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: mart_risco_cliente
+    description: "Visão consolidada de risco por cliente — join entre clientes, cartão e transações."
+    columns:
+      - name: id_cliente
+        description: "Identificador único do cliente."
+        tests:
+          - not_null
+          - unique
+      - name: segmento
+        description: "Segmento do cliente."
+        tests:
+          - not_null
+      - name: score_credito
+        description: "Score de crédito entre 300 e 900."
+        tests:
+          - not_null
+      - name: nivel_risco
+        description: "Nível de risco calculado: alto, medio ou baixo."
+        tests:
+          - accepted_values:
+              values: ['alto', 'medio', 'baixo']
+
+  - name: mart_transacoes
+    description: "Transações enriquecidas com dados de segmento e score do cliente."
+    columns:
+      - name: id_transacao
+        description: "Identificador único da transação."
+        tests:
+          - not_null
+          - unique
+      - name: id_cliente
+        description: "FK para mart_risco_cliente."
+        tests:
+          - not_null
+      - name: valor
+        description: "Valor da transação em reais."
+        tests:
+          - not_null
+
+  - name: mart_inadimplencia
+    description: "Inadimplência agregada por segmento — base para o dashboard."
+    columns:
+      - name: segmento
+        description: "Segmento do cliente."
+        tests:
+          - not_null
+          - unique
+      - name: pct_inadimplencia
+        description: "Percentual de clientes inadimplentes no segmento."
+      - name: exposicao_total
+        description: "Soma total das faturas do segmento."
+      - name: exposicao_inadimplente
+        description: "Soma das faturas de clientes inadimplentes."
