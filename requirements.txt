@@ -1,0 +1,14 @@
+pandas
+openpyxl
+duckdb
+sqlalchemy
+duckdb-engine
+polars
+papermill
+ipykernel
+notebook
+great-expectations
+python-dotenv
+xlsx2csv
+fastexcel
+pyarrow
