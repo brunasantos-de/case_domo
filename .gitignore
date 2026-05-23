@@ -1,0 +1,22 @@
+# Ambiente virtual
+.venv/
+
+# Dados sensíveis
+data/*.xlsx
+data/*.duckdb
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# dbt
+transform/finbank/target/
+transform/finbank/dbt_packages/
+transform/finbank/logs/
+
+# OS
+.DS_Store
+Thumbs.db

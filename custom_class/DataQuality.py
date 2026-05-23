@@ -105,7 +105,7 @@ class DataQuality:
         try:
             lines = [f"\n{'='*55}", f"  Data Quality — {self.table_name}", f"{'='*55}"]
             for r in self.results:
-                icon = {"OK": "✅", "WARN": "⚠️ ", "FAIL": "❌"}.get(r.status, "?")
+                icon = {"OK": "[OK]  ", "WARN": "[WARN]", "FAIL": "[FAIL]"}.get(r.status, "[?]   ")
                 detail = f" → {r.detail}" if r.detail else ""
                 lines.append(f"  {icon} {r.check}{detail}")
             fails = sum(1 for r in self.results if r.status == "FAIL")
